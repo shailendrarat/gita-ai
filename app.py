@@ -443,7 +443,7 @@ def find_related_verses(user_problem):
 
     matched_verses = []
 
-    for chapter, verse in selected_refs[:3]:
+    for chapter, verse in selected_refs[:10]:
         verse_file = SLOK_DIR / f"bhagavadgita_chapter_{chapter}_slok_{verse}.json"
         verse_data = load_json(verse_file)
 
