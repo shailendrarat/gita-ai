@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Chapter {{ chapter.chapter_number }}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body>
+
+<section class="chapter-page">
+
+    <!-- CHAPTER HEADER -->
+
+    <div class="chapter-header">
+
+        <h1>
+            Chapter {{ chapter.chapter_number }}
+        </h1>
+
+        <h2>
+            {{ chapter.translation }}
+        </h2>
+
+    </div>
+
+    <!-- CHAPTER SUMMARY -->
+<div class="chapter-summary">
+
+        {{ chapter.summary.hi }}
+
+    </div>
+    <div class="chapter-summary">
+
+        {{ chapter.summary.en }}
+
+    </div>
+
+    <!-- VERSES -->
+
+    {% for verse in verses %}
+
+    <div class="verse-card">
+
+        <h3 class="verse-number">
+            Verse {{ verse.verse }}
+        </h3>
+
+        <div class="speaker">
+            Speaker : {{ verse.speaker }}
+        </div>
+
+        <div class="sanskrit">
+            {{ verse.slok }}
+        </div>
+
+        <div class="transliteration">
+            {{ verse.transliteration }}
+        </div>
+<div class="meaning">
+
+    <!-- HINDI MEANING : PRIORITY = RAMSUKHDAS -->
+
+    {% if verse.rams and verse.rams.ht and "did not comment" not in verse.rams.ht %}
+
+        <h4></h4>
+
+        <p class="hindi-meaning">
+            {{ verse.rams.ht }}
+        </p>
+
+    {% elif verse.tej and verse.tej.ht and "did not comment" not in verse.tej.ht %}
+
+        <h4></h4>
+
+        <p class="hindi-meaning">
+            {{ verse.tej.ht }}
+        </p>
+
+    {% elif verse.chinmay and verse.chinmay.hc and "did not comment" not in verse.chinmay.hc %}
+
+        <h4></h4>
+
+        <p class="hindi-meaning">
+            {{ verse.chinmay.hc }}
+        </p>
+
+    {% endif %}
+
+
+
+    <!-- ENGLISH MEANING -->
+
+    {% if verse.siva and verse.siva.et and "did not comment" not in verse.siva.et %}
+
+        <h4 class="english-heading">
+            
+        </h4>
+
+        <p class="english-meaning">
+            {{ verse.siva.et }}
+        </p>
+
+    {% elif verse.purohit and verse.purohit.et %}
+
+        <h4 class="english-heading">
+            
+        </h4>
+
+        <p class="english-meaning">
+            {{ verse.purohit.et }}
+        </p>
+
+    {% elif verse.gambir and verse.gambir.et %}
+
+        <h4 class="english-heading">
+            
+        </h4>
+
+        <p class="english-meaning">
+            {{ verse.gambir.et }}
+        </p>
+
+    {% endif %}
+
+</div>
+    </div>
+
+    {% endfor %}
+
+</section>
+
+</body>
+</html>

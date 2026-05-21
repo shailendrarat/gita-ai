@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Verse {{ verse.chapter }}.{{ verse.verse }}
+    </title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <section class="verse-page">
+
+        <div class="verse-container">
+
+            <h1>
+                Bhagavad Gita
+            </h1>
+
+            <h2>
+                Chapter {{ verse.chapter }} Verse {{ verse.verse }}
+            </h2>
+
+            <div class="verse-main-card">
+
+                <p class="sanskrit-large">
+                    {{ verse.slok }}
+                </p>
+
+                <hr>
+
+                <p class="meaning-large">
+                    {{ verse.tej.et }}
+                </p>
+
+            </div>
+
+            <a href="/" class="back-btn">
+                ← Back Home
+            </a>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

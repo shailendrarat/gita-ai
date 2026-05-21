@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gita AI - Krishna Life Guidance</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="overlay"></div>
+
+        <div class="hero-content">
+
+            <h1>
+                Find Life Guidance Through Bhagavad Gita
+            </h1>
+
+            <p>
+                AI-powered spiritual wisdom inspired by Lord Krishna.
+            </p>
+
+            <!-- AI SEARCH FORM -->
+
+            <form id="gitaForm" class="search-box">
+
+                <input
+                    type="text"
+                    id="problemInput"
+                    placeholder="Describe your problem..."
+                    required
+                >
+
+                <button type="submit">
+                    Ask Krishna
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- AI RESPONSE SECTION -->
+
+    <section class="guidance-section">
+
+        <div id="responseCard"
+             class="response-card hidden">
+
+            <h2 id="themeTitle"></h2>
+
+            <p id="guidanceMessage"></p>
+
+            <div class="verse-box">
+
+                <h3>
+                    Bhagavad Gita Verse
+                </h3>
+
+                <p id="verseSlok"></p>
+
+                <p id="verseMeaning"></p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+<!-- DAILY VERSE SECTION -->
+
+<section class="daily-verse-section">
+
+    <h2>
+        🌸 Daily Divine Verse
+    </h2>
+
+    {% if random_verse %}
+
+    <div class="daily-verse-card">
+
+        <h3>
+            Chapter {{ random_verse.chapter }}
+            •
+            Verse {{ random_verse.verse }}
+        </h3>
+
+        <p class="sanskrit">
+
+            {{ random_verse.slok }}
+
+        </p>
+
+        <p class="transliteration">
+
+            {{ random_verse.transliteration }}
+
+        </p>
+
+        <p class="meaning">
+
+            {{ random_verse.siva.et }}
+
+        </p>
+
+        <p class="hindi-meaning">
+
+            {{ random_verse.tej.ht }}
+
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+    <!-- CHAPTER SECTION -->
+
+    <section class="chapters-section">
+
+        <h2>
+            Explore Bhagavad Gita Chapters
+        </h2>
+
+        <div class="chapters-grid">
+
+            {% for chapter in chapters %}
+
+            <div class="chapter-card">
+
+                <h3>
+                    Chapter {{ chapter.chapter_number }}
+                </h3>
+
+                <h4>
+                    {{ chapter.name }}
+                </h4>
+
+                <p>
+                    {{ chapter.translation }}
+                </p>
+
+                <a href="/chapter/{{ chapter.chapter_number }}">
+
+                    Explore Chapter
+
+                </a>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            Built with devotion ❤️ using Bhagavad Gita wisdom.
+        </p>
+
+    </footer>
+
+
+    <!-- SCRIPT -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+
+</html>

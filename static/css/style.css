@@ -1,0 +1,671 @@
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#0b0f1a;
+    color:white;
+    line-height:1.7;
+    overflow-x:hidden;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero{
+    position:relative;
+
+    min-height:auto;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,0.65),
+            rgba(0,0,0,0.82)
+        ),
+        url('/static/images/krishna-bg.jpg');
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+    padding:80px 20px 50px;
+}
+
+.hero-content{
+    max-width:950px;
+    width:100%;
+    z-index:2;
+}
+
+.hero h1{
+    font-size:4.5rem;
+    margin-bottom:20px;
+    color:#ffd369;
+    line-height:1.2;
+}
+
+.hero p{
+    font-size:1.3rem;
+    margin-bottom:35px;
+    color:#f1f1f1;
+}
+
+/* =========================
+   SEARCH BOX
+========================= */
+
+.search-box{
+    display:flex;
+    gap:15px;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+
+.search-box input{
+    width:60%;
+    max-width:650px;
+
+    padding:18px;
+
+    border:none;
+    border-radius:14px;
+
+    font-size:1rem;
+
+    outline:none;
+}
+
+.search-box button{
+    padding:18px 30px;
+
+    border:none;
+    border-radius:14px;
+
+    background:#ffd369;
+    color:#000;
+
+    font-weight:600;
+    cursor:pointer;
+
+    transition:0.3s;
+}
+
+.search-box button:hover{
+    transform:translateY(-2px);
+    opacity:0.9;
+}
+
+/* =========================
+   HERO VERSE CARD
+========================= */
+<!--
+.hero-verse-card{
+    margin-top:45px;
+
+    background:rgba(21,27,46,0.96);
+
+    padding:35px;
+
+    border-radius:24px;
+
+    border:1px solid rgba(255,255,255,0.05);
+
+    box-shadow:
+        0 0 30px rgba(255,211,105,0.10);
+}
+-->
+.hero-verse-card{
+    margin-top:20px;
+
+    background:rgba(21,27,46,0.96);
+
+    padding:18px 28px;
+
+    border-radius:18px;
+
+    border:1px solid rgba(255,255,255,0.05);
+
+    box-shadow:
+        0 0 15px rgba(255,211,105,0.06);
+
+    width:100%;
+    max-width:1100px;
+
+    margin-left:auto;
+    margin-right:auto;
+}
+
+.verse-tag{
+    display:inline-block;
+
+    background:#ffd369;
+    color:#000;
+
+    padding:8px 18px;
+
+    border-radius:30px;
+
+    font-size:0.9rem;
+    font-weight:600;
+
+    margin-bottom:8px;
+}
+
+
+.hero-verse-card h3{
+    color:#ffd369;
+    margin-bottom:4px;
+    font-size:1rem;
+    line-height:1.3;
+}
+
+.hero-sanskrit{
+    font-size:1.3rem;
+    line-height:1.9;
+    color:#f7e6a1;
+
+    margin-bottom:25px;
+
+    white-space:pre-line;
+}
+
+.hero-hindi{
+    font-size:0.98rem;
+    line-height:1.8;
+    color:#ddd;
+
+    margin-bottom:25px;
+}
+
+.hero-btn{
+    display:inline-block;
+
+    text-decoration:none;
+
+    background:#ffd369;
+    color:#000;
+
+    padding:14px 24px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.hero-btn:hover{
+    transform:translateY(-2px);
+}
+
+/* =========================
+   RESPONSE SECTION
+========================= */
+
+.guidance-section{
+    padding:80px 20px;
+}
+
+.response-card{
+    max-width:1100px;
+    margin:auto;
+
+    background:#151b2e;
+
+    padding:45px;
+
+    border-radius:24px;
+
+    box-shadow:0 0 30px rgba(255,211,105,0.15);
+}
+
+.hidden{
+    display:none;
+}
+
+.response-card h2{
+    color:#ffd369;
+    margin-bottom:20px;
+}
+
+.response-card p{
+    margin-bottom:20px;
+}
+
+/* =========================
+   VERSE BOX
+========================= */
+
+.verse-box{
+    margin-top:30px;
+
+    padding:35px;
+
+    background:#1c2338;
+
+    border-radius:20px;
+}
+
+.verse-box h3{
+    margin-bottom:20px;
+    color:#ffd369;
+}
+
+.sanskrit{
+    font-size:1.5rem;
+    margin-bottom:20px;
+    color:#f7e6a1;
+    line-height:2;
+    white-space:pre-line;
+}
+
+.meaning{
+    color:#ddd;
+    line-height:1.9;
+}
+
+/* =========================
+   DAILY VERSE
+========================= */
+
+.daily-verse-section{
+    padding:90px 20px;
+    text-align:center;
+}
+
+.daily-verse-section h2{
+    font-size:2.7rem;
+    margin-bottom:50px;
+    color:#ffd369;
+}
+
+.daily-verse-card{
+    max-width:950px;
+    margin:auto;
+
+    background:#151b2e;
+
+    padding:45px;
+
+    border-radius:24px;
+
+    box-shadow:0 0 30px rgba(255,211,105,0.1);
+}
+
+/* =========================
+   CHAPTERS SECTION
+========================= */
+
+.chapters-section{
+    padding:90px 20px;
+}
+
+.chapters-section h2{
+    text-align:center;
+    margin-bottom:60px;
+    color:#ffd369;
+    font-size:2.7rem;
+}
+
+.chapters-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(auto-fit,minmax(320px,1fr));
+
+    gap:35px;
+}
+
+.chapter-card{
+    background:#151b2e;
+
+    padding:35px;
+
+    border-radius:22px;
+
+    transition:0.3s;
+
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+.chapter-card:hover{
+    transform:translateY(-8px);
+}
+
+.chapter-card h3{
+    color:#ffd369;
+    margin-bottom:12px;
+    font-size:1.5rem;
+}
+
+.chapter-card h4{
+    margin-bottom:15px;
+}
+
+.chapter-card p{
+    margin-bottom:25px;
+    color:#ccc;
+}
+
+.chapter-card a{
+    display:inline-block;
+
+    text-decoration:none;
+
+    background:#ffd369;
+    color:#000;
+
+    padding:14px 24px;
+
+    border-radius:12px;
+
+    font-weight:600;
+
+    transition:0.3s;
+}
+
+.chapter-card a:hover{
+    opacity:0.9;
+}
+
+/* =========================
+   CHAPTER PAGE
+========================= */
+
+.chapter-page{
+    width:95%;
+    max-width:1400px;
+    margin:auto;
+    padding:60px 20px;
+}
+
+.chapter-header{
+    text-align:center;
+    margin-bottom:50px;
+}
+
+.chapter-header h1{
+    font-size:4rem;
+    color:#ffd369;
+    margin-bottom:10px;
+}
+
+.chapter-header h2{
+    font-size:2rem;
+    color:#ddd;
+    font-weight:400;
+}
+
+.chapter-summary{
+    background:#151b2e;
+    padding:40px;
+    border-radius:24px;
+    margin-bottom:60px;
+    line-height:2;
+    color:#ddd;
+    font-size:1.15rem;
+    box-shadow:0 0 25px rgba(255,211,105,0.08);
+}
+
+.chapter-summary h3{
+    color:#ffd369;
+    margin-bottom:15px;
+    font-size:1.5rem;
+}
+
+.summary-hindi{
+    font-size:1.2rem;
+    line-height:2.2;
+    color:#f5f5f5;
+}
+
+.summary-english{
+    font-size:1.05rem;
+    line-height:2;
+    color:#d6d6d6;
+}
+
+/* =========================
+   VERSE CARD
+========================= */
+
+.verse-card{
+    width:100%;
+
+    background:#151b2e;
+
+    padding:45px;
+
+    border-radius:24px;
+
+    margin-bottom:40px;
+
+    box-shadow:0 0 25px rgba(255,211,105,0.08);
+
+    border:1px solid rgba(255,255,255,0.04);
+}
+
+.verse-number{
+    font-size:2rem;
+    color:#ffd369;
+    margin-bottom:20px;
+}
+
+.speaker{
+    font-size:1rem;
+    color:#aaa;
+    margin-bottom:25px;
+    font-weight:600;
+}
+
+.sanskrit{
+    font-size:2rem;
+    line-height:2.2;
+    color:#ffd369;
+    text-align:center;
+    margin-bottom:35px;
+    white-space:pre-line;
+}
+
+.transliteration{
+    font-size:1.1rem;
+    line-height:2;
+    color:#bbb;
+    margin-bottom:30px;
+    font-style:italic;
+    white-space:pre-line;
+}
+
+.hindi-meaning{
+    font-size:1.2rem;
+    line-height:2.2;
+    color:#f5f5f5;
+    margin-bottom:30px;
+    white-space:pre-line;
+}
+
+.english-meaning{
+    font-size:1.05rem;
+    line-height:2;
+    color:#d6d6d6;
+    white-space:pre-line;
+}
+
+.meaning h4{
+    color:#ffd369;
+    margin-bottom:12px;
+    margin-top:25px;
+    font-size:1.2rem;
+}
+
+.english-heading{
+    margin-top:35px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    text-align:center;
+    padding:40px 20px;
+    color:#bbb;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    .hero{
+        padding:60px 15px 40px;
+    }
+
+    .hero h1{
+        font-size:2.8rem;
+    }
+
+    .hero p{
+        font-size:1rem;
+    }
+
+    .search-box{
+        flex-direction:column;
+    }
+
+    .search-box input{
+        width:100%;
+    }
+
+    .hero-verse-card{
+        padding:25px;
+    }
+
+    .hero-sanskrit{
+        font-size:1.3rem;
+    }
+
+    .daily-verse-section h2,
+    .chapters-section h2{
+        font-size:2rem;
+    }
+
+    .chapter-header h1{
+        font-size:2.5rem;
+    }
+
+    .chapter-header h2{
+        font-size:1.4rem;
+    }
+
+    .chapter-summary{
+        padding:25px;
+        font-size:1rem;
+    }
+
+    .verse-card{
+        padding:25px;
+    }
+
+    .verse-number{
+        font-size:1.5rem;
+    }
+
+    .sanskrit{
+        font-size:1.4rem;
+        line-height:2;
+    }
+
+    .transliteration{
+        font-size:0.95rem;
+    }
+
+    .meaning{
+        font-size:1rem;
+    }
+
+}
+.hero-compact {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items: center;
+    min-height: 72vh;
+}
+
+.hero-main {
+    max-width: 720px;
+}
+
+.hero-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    margin-bottom: 16px;
+    border-radius: 999px;
+    background: rgba(255, 193, 7, 0.14);
+    color: #ffd36b;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+.compact-verse {
+    max-height: 390px;
+    overflow: hidden;
+    padding: 22px;
+}
+
+.compact-verse h3 {
+    margin: 10px 0 8px;
+    font-size: 1.05rem;
+}
+
+.compact-verse .sanskrit {
+    font-size: 0.95rem;
+    line-height: 1.55;
+    margin-bottom: 10px;
+}
+
+.compact-verse .meaning {
+    font-size: 0.9rem;
+    line-height: 1.45;
+    display: -webkit-box;
+    -webkit-line-clamp: 5;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.gita-response {
+    width: min(1100px, 92%);
+    margin: 30px auto;
+}
+
+@media (max-width: 768px) {
+    .hero-compact {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding-top: 40px;
+    }
+
+    .compact-verse {
+        max-height: none;
+    }
+}
