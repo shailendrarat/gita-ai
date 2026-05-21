@@ -27,163 +27,115 @@
 <body>
 
     <!-- HERO SECTION -->
-<section class="hero">
 
-    <div class="hero-content hero-compact">
+    <section class="hero">
 
-        <!-- LEFT SIDE -->
-        <div class="hero-main">
+        <div class="hero-content hero-compact main-content">
 
-            <span class="hero-badge">
-                Bhagavad Gita Life Guidance
-            </span>
+            <!-- ASK SECTION -->
 
-            <h1>
-                Bhagavad Gita AI
-            </h1>
+            <div class="hero-main ask-section">
 
-            <p class="hero-subtitle">
-                Ask your real-life question and receive guidance inspired by the timeless wisdom of the Bhagavad Gita.
-            </p>
+                <span class="hero-badge">
+                    Bhagavad Gita Life Guidance
+                </span>
 
-            <form id="gitaAskForm" class="search-box">
+                <h1>
+                    Bhagavad Gita AI
+                </h1>
 
-                <input
-                    type="text"
-                    id="gitaQuestion"
-                    name="problem"
-                    placeholder="What’s troubling your mind today?"
-                    required
-                >
+                <p class="hero-subtitle">
+                    Ask your real-life question and receive guidance inspired by the timeless wisdom of the Bhagavad Gita.
+                </p>
 
-                <button type="submit">
-                    Ask Krishna
-                </button>
+                <form id="gitaAskForm" class="search-box">
 
-            </form>
+                    <input
+                        type="text"
+                        id="gitaQuestion"
+                        name="problem"
+                        placeholder="What’s troubling your mind today?"
+                        required
+                    >
 
-        </div>
+                    <button type="submit">
+                        Ask Krishna
+                    </button>
 
-        <!-- RIGHT SIDE -->
-        <div class="hero-verse-card compact-verse">
+                </form>
 
-            <span class="verse-tag">
-                Verse of the Day
-            </span>
+                <!-- AI RESPONSE SECTION -->
 
-            <h3>
-                Chapter {{ random_verse.chapter }},
-                Verse {{ random_verse.verse }}
-            </h3>
+                <section class="guidance-section">
 
-            <p class="sanskrit">
-                {{ random_verse.slok }}
-            </p>
+                    <div id="responseCard"
+                         class="response-card hidden">
 
-            <p class="meaning">
-                {{
-                    random_verse.rams.ht
-                    if random_verse.rams and random_verse.rams.ht
-                    else random_verse.tej.ht
-                }}
-            </p>
+                        <h2 id="themeTitle"></h2>
 
-        </div>
+                        <p id="guidanceMessage"></p>
 
-    </div>
+                        <div class="verse-box">
 
-</section>
+                            <h3>
+                                Bhagavad Gita Verse
+                            </h3>
 
-<!-- AI RESPONSE -->
-<div id="gitaResponse" class="gita-response" style="display:none;">
+                            <p id="verseSlok"></p>
 
-    <h2>Gita Guidance</h2>
+                            <p id="verseMeaning"></p>
 
-    <p id="guidanceMessage"></p>
+                        </div>
 
-    <div id="matchedVerses"></div>
+                    </div>
 
-</div>
-
-    <!-- AI RESPONSE SECTION -->
-
-    <section class="guidance-section">
-
-        <div id="responseCard"
-             class="response-card hidden">
-
-            <h2 id="themeTitle"></h2>
-
-            <p id="guidanceMessage"></p>
-
-            <div class="verse-box">
-
-                <h3>
-                    Bhagavad Gita Verse
-                </h3>
-
-                <p id="verseSlok"></p>
-
-                <p id="verseMeaning"></p>
+                </section>
 
             </div>
+
+            <!-- VERSE OF THE DAY SECTION -->
+
+            {% if random_verse %}
+
+            <aside class="hero-verse-card compact-verse daily-verse-section">
+
+                <span class="verse-tag">
+                    Verse of the Day
+                </span>
+
+                <h3>
+                    Chapter {{ random_verse.chapter }},
+                    Verse {{ random_verse.verse }}
+                </h3>
+
+                <p class="sanskrit">
+                    {{ random_verse.slok }}
+                </p>
+
+                {% if random_verse.transliteration %}
+
+                <p class="transliteration">
+                    {{ random_verse.transliteration }}
+                </p>
+
+                {% endif %}
+
+                <p class="meaning">
+                    {{
+                        random_verse.rams.ht
+                        if random_verse.rams and random_verse.rams.ht
+                        else random_verse.tej.ht
+                    }}
+                </p>
+
+            </aside>
+
+            {% endif %}
 
         </div>
 
     </section>
 
-
-<!-- DAILY VERSE SECTION -->
-<!--
-    
-<section class="daily-verse-section">
-
-    <h2>
-        🌸 Daily Divine Verse
-    </h2>
-
-    {% if random_verse %}
-
-    <div class="daily-verse-card">
-
-        <h3>
-            Chapter {{ random_verse.chapter }}
-            •
-            Verse {{ random_verse.verse }}
-        </h3>
-
-        <p class="sanskrit">
-
-            {{ random_verse.slok }}
-
-        </p>
-
-        <p class="transliteration">
-
-            {{ random_verse.transliteration }}
-
-        </p>
-
-        <p class="meaning">
-
-            {{ random_verse.siva.et }}
-
-        </p>
-
-        <p class="hindi-meaning">
-
-            {{ random_verse.tej.ht }}
-
-        </p>
-
-    </div>
-
-    {% endif %}
-
-</section>
-
-   
--->
     <!-- CHAPTER SECTION -->
 
     <section class="chapters-section">
@@ -224,7 +176,6 @@
 
     </section>
 
-
     <!-- FOOTER -->
 
     <footer>
@@ -233,25 +184,28 @@
             Built with devotion ❤️ using Bhagavad Gita wisdom.
         </p>
 
-    </footer>
+        <div class="footer-links">
 
+            <a href="/about">About</a>
+            |
+            <a href="/contact">Contact</a>
+            |
+            <a href="/privacy-policy">Privacy Policy</a>
+            |
+            <a href="/terms-and-conditions">Terms</a>
+            |
+            <a href="/disclaimer">Disclaimer</a>
+            |
+            <a href="/sitemap">Sitemap</a>
+
+        </div>
+
+    </footer>
 
     <!-- SCRIPT -->
 
     <script src="{{ url_for('static', filename='js/script.js') }}"></script>
 
 </body>
-<footer>
-    <a href="/about">About</a>
-    |
-    <a href="/contact">Contact</a>
-    |
-    <a href="/privacy-policy">Privacy Policy</a>
-    |
-    <a href="/terms-and-conditions">Terms</a>
-    |
-    <a href="/disclaimer">Disclaimer</a>
-    |
-    <a href="/sitemap">Sitemap</a>
-</footer>
+
 </html>

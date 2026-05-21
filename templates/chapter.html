@@ -138,6 +138,60 @@
     {% endfor %}
 
 </section>
+<!-- FLOATING NAV BUTTONS -->
+<div class="floating-nav">
 
+    <a href="/" class="float-btn" title="Home">
+        🏠
+    </a>
+
+    <button onclick="goToTop()" class="float-btn" title="Go to Top">
+        ⬆️
+    </button>
+
+    <button onclick="goToBottom()" class="float-btn" title="Go to Bottom">
+        ⬇️
+    </button>
+
+</div>
+<script>
+function getScrollElement() {
+    return document.scrollingElement || document.documentElement || document.body;
+}
+
+function goToTop() {
+    const el = getScrollElement();
+
+    el.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+function goToBottom() {
+    const el = getScrollElement();
+
+    const bottom = Math.max(
+        document.body.scrollHeight,
+        document.documentElement.scrollHeight,
+        el.scrollHeight
+    );
+
+    el.scrollTo({
+        top: bottom,
+        behavior: "smooth"
+    });
+
+    window.scrollTo({
+        top: bottom,
+        behavior: "smooth"
+    });
+}
+</script>
 </body>
 </html>

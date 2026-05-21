@@ -8,16 +8,20 @@
     box-sizing:border-box;
 }
 
-html{
-    scroll-behavior:smooth;
+html {
+    scroll-behavior: smooth;
+    min-height: 100%;
+    overflow-y: auto;
 }
 
-body{
-    font-family:'Poppins', sans-serif;
-    background:#0b0f1a;
-    color:white;
-    line-height:1.7;
-    overflow-x:hidden;
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #0b0f1a;
+    color: white;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 /* =========================
@@ -667,5 +671,89 @@ footer{
 
     .compact-verse {
         max-height: none;
+    }
+}
+/* Desktop layout */
+.main-content {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.ask-section {
+    order: 1;
+}
+
+.daily-verse-section {
+    order: 2;
+}
+
+/* Mobile layout */
+/* Mobile: question/result first, verse after */
+@media (max-width: 768px) {
+
+    .main-content {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ask-section {
+        order: 1;
+    }
+
+    .daily-verse-section {
+        order: 2;
+        margin-top: 24px;
+    }
+
+    .hero-verse-card {
+        width: 100%;
+    }
+}
+/* Floating buttons for chapter pages */
+
+.floating-nav {
+    position: fixed;
+    right: 18px;
+    bottom: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 9999;
+}
+
+.float-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 215, 0, 0.95);
+    color: #111;
+    font-size: 20px;
+    cursor: pointer;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.35);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.float-btn:hover {
+    transform: scale(1.08);
+    background: #fff2a8;
+}
+
+@media (max-width: 768px) {
+    .floating-nav {
+        right: 12px;
+        bottom: 18px;
+    }
+
+    .float-btn {
+        width: 44px;
+        height: 44px;
+        font-size: 18px;
     }
 }
