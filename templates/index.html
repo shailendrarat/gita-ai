@@ -63,7 +63,16 @@
                     </button>
 
                 </form>
+                <!-- AI RESPONSE -->
+<div id="gitaResponse" class="gita-response" style="display:none;">
 
+    <h2>Gita Guidance</h2>
+
+    <p id="guidanceMessage"></p>
+
+    <div id="matchedVerses"></div>
+
+</div>
                 <!-- AI RESPONSE SECTION -->
 
                 <section class="guidance-section">
@@ -120,14 +129,22 @@
 
                 {% endif %}
 
-                <p class="meaning">
+                <p class="meaning hindi-meaning">
                     {{
                         random_verse.rams.ht
                         if random_verse.rams and random_verse.rams.ht
                         else random_verse.tej.ht
                     }}
                 </p>
-
+               
+               <p class="meaning english-meaning">
+    <strong>English:</strong>
+    {{
+        random_verse.siva.et
+        if random_verse.siva and random_verse.siva.et
+        else random_verse.purohit.et
+    }}
+</p> 
             </aside>
 
             {% endif %}

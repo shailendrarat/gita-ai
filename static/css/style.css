@@ -757,3 +757,93 @@ footer{
         font-size: 18px;
     }
 }
+/* Fix Verse of the Day card content hiding */
+
+.hero-verse-card,
+.compact-verse,
+.daily-verse-section {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+}
+
+.hero-verse-card .sanskrit,
+.hero-verse-card .transliteration,
+.hero-verse-card .meaning,
+.hero-verse-card .hindi-meaning {
+    display: block;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    white-space: pre-line;
+}
+
+.hero-verse-card {
+    padding: 24px;
+}
+
+.hero-verse-card .sanskrit {
+    font-size: 1.05rem;
+    line-height: 1.8;
+}
+
+.hero-verse-card .transliteration {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.hero-verse-card .meaning,
+.hero-verse-card .hindi-meaning {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-top: 12px;
+}
+.english-meaning,
+.hindi-meaning {
+    margin-top: 12px;
+    line-height: 1.7;
+    font-size: 0.95rem;
+}
+
+.english-meaning strong,
+.hindi-meaning strong {
+    color: #ffd700;
+}
+/* Match Ask Krishna response text size with Verse of the Day */
+
+.gita-response {
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.gita-response .verse-card {
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.gita-response .sanskrit {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    white-space: pre-line;
+}
+
+.gita-response .transliteration {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+.gita-response p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.gita-response h3 {
+    font-size: 1.05rem;
+}
+
+.gita-response h4 {
+    font-size: 0.95rem;
+    margin-top: 12px;
+}

@@ -13,9 +13,9 @@ document.addEventListener("DOMContentLoaded", function () {
     form.addEventListener("submit", async function (event) {
 
         event.preventDefault();
-
+          console.log("Ask Krishna clicked");
         const userQuestion = questionInput.value.trim();
-
+          console.log("User question:", userQuestion);
         if (!userQuestion) {
             return;
         }
@@ -35,11 +35,12 @@ document.addEventListener("DOMContentLoaded", function () {
                     problem: userQuestion
                 })
             });
-
+            console.log("Fetch response:", response);
             const data = await response.json();
 
             console.log(data);
-
+            console.log("API response data:", data);
+            
             if (!data.success) {
                 guidanceMessage.innerText = data.error || "Something went wrong.";
                 return;
